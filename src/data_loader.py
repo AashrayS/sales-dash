@@ -150,10 +150,13 @@ def merge_orders_and_details(orders_df, details_df):
         merged['Month_Str'] = merged['Order Date'].dt.strftime('%b-%Y')
     return merged
 
-def get_default_datasets(data_dir=r"c:\Users\Aashray\Desktop\Jar"):
+def get_default_datasets(data_dir=None):
     """
-    Loads default workspace datasets if they exist.
+    Loads default workspace datasets if they exist across any OS or server environment.
     """
+    if data_dir is None:
+        data_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+        
     orders_path = os.path.join(data_dir, "List_of_Orders.xlsx")
     details_path = os.path.join(data_dir, "Order_Details.xlsx")
     target_path = os.path.join(data_dir, "Sales_target.xlsx")
