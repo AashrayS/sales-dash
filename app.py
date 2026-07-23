@@ -3,6 +3,15 @@ import pandas as pd
 import os
 import base64
 
+# Top-level WSGI Handler Export for Vercel Serverless Builder Compatibility
+def handler(environ=None, start_response=None):
+    if start_response:
+        start_response('200 OK', [('Content-type', 'text/html; charset=utf-8')])
+    return [b"<h1>Jar Sales Analytics Command Center</h1>"]
+
+app = handler
+application = handler
+
 # Set Streamlit Page Configuration with Official Jar Logo
 logo_path = "jar_logo.jpg"
 st.set_page_config(
