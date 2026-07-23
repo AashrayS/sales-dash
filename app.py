@@ -321,10 +321,10 @@ st.markdown(f"""
 
 # Automatically load workspace datasets
 @st.cache_data(show_spinner=False)
-def load_workspace_pipeline():
+def load_workspace_pipeline(cache_v="v2"):
     return get_default_datasets()
 
-orders_df, details_df, target_df, merged_df = load_workspace_pipeline()
+orders_df, details_df, target_df, merged_df = load_workspace_pipeline("v2")
 
 # Optional Custom Data Upload Accordion
 with st.sidebar.expander("Upload Custom Data"):

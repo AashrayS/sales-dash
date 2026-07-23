@@ -154,18 +154,24 @@ def get_default_datasets(data_dir=None):
     """
     Loads default workspace datasets if they exist across any OS or server environment.
     """
-    if data_dir is None:
-        data_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+    candidate_dirs = []
+    if data_dir:
+        candidate_dirs.append(data_dir)
         
-    orders_path = os.path.join(data_dir, "List_of_Orders.xlsx")
-    details_path = os.path.join(data_dir, "Order_Details.xlsx")
-    target_path = os.path.join(data_dir, "Sales_target.xlsx")
+    candidate_dirs.append(os.getcwd())
+    candidate_dirs.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+    candidate_dirs.append(os.path.dirname(os.path.abspath(__file__)))
     
-    if os.path.exists(orders_path) and os.path.exists(details_path) and os.path.exists(target_path):
-        orders_df = clean_orders_df(load_file(orders_path))
-        details_df = clean_details_df(load_file(details_path))
-        target_df = clean_target_df(load_file(target_path))
-        merged_df = merge_orders_and_details(orders_df, details_df)
-        return orders_df, details_df, target_df, merged_df
-    else:
-        return None, None, None, None
+    for c_dir in candidate_dirs:
+        orders_path = os.path.join(c_dir, "List_of_Orders.xlsx")
+        details_path = os.path.join(c_dir, "Order_Details.xlsx")
+        target_path = os.path.join(c_dir, "Sales_target.xlsx")
+        
+        if os.path.exists(orders_path) and os.path.exists(details_path) and os.path.exists(target_path):
+            orders_df = clean_orders_df(load_file(orders_path))
+            details_df = clean_details_df(load_file(details_path))
+            target_df = clean_target_df(load_file(target_path))
+            merged_df = merge_orders_and_details(orders_df, details_df)
+            return orders_df, details_df, target_df, merged_df
+            
+    return None, None, None, None
